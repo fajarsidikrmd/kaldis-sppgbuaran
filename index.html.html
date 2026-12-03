@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#09090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Kalender Distribusi PM — SPPG Buaran</title>
+    <link rel="manifest" href="./manifest.json">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+        }
+        #appFrame {
+            width: 100%;
+            height: 100dvh;
+            border: none;
+            display: block;
+        }
+        #splashLoader {
+            position: fixed;
+            inset: 0;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            z-index: 20;
+            transition: opacity 0.25s ease;
+        }
+        .badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #09090b;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: -0.02em;
+        }
+        .label {
+            font-size: 12px;
+            color: #71717a;
+            font-weight: 500;
+        }
+        #offlineBanner {
+            display: none;
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #09090b;
+            color: #ffffff;
+            font-size: 12px;
+            padding: 8px 14px;
+            border-radius: 9999px;
+            z-index: 30;
+        }
+    </style>
+</head>
+<body>
+    <div id="splashLoader">
+        <div class="badge">SB</div>
+        <div class="label">Memuat Kalender SPPG Buaran...</div>
+    </div>
+
+    <div id="offlineBanner">Koneksi terputus • Memerlukan internet untuk memuat GAS</div>
+
+    <!-- GANTI URL DI BAWAH DENGAN URL WEB APP (/exec) GOOGLE APPS SCRIPT ANDA -->
+    <iframe
+        id="appFrame"
+        src="https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_GAS_ANDA/exec"
+        allow="clipboard-write; fullscreen"
+        onload="hideSplash()">
+    </iframe>
+
+    <script>
+        function hideSplash() {
+            const splash = document.getElementById('splashLoader');
+            if (splash) {
+                splash.style.opacity = '0';
+                setTimeout(() => splash.remove(), 260);
+            }
+        }
+
+        // Relai unduhan file Excel (.xlsx) dari GAS iframe agar bekerja mulus di Android PWA
+        window.addEventListener('message', (event) => {
+            const msg = event.data;
+            if (!msg || msg.type !== 'SPPG_DOWNLOAD_XLSX') return;
+
+            try {
+                const byteChars = atob(msg.base64);
+                const byteNumbers = new Array(byteChars.length);
+                for (let i = 0; i < byteChars.length; i++) {
+                    byteNumbers[i] = byteChars.charCodeAt(i);
+                }
+                const blob = new Blob([new Uint8Array(byteNumbers)], {
+                    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = msg.fileName || 'Kalender_PM_SPPG_Buaran.xlsx';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+            } catch (err) {
+                console.error('Gagal memproses relai Excel:', err);
+            }
+        });
+
+        // Monitor status koneksi
+        window.addEventListener('offline', () => {
+            document.getElementById('offlineBanner').style.display = 'block';
+        });
+        window.addEventListener('online', () => {
+            document.getElementById('offlineBanner').style.display = 'none';
+        });
+
+        // Registrasi Service Worker PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
