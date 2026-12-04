@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sppg-kalender-wrapper-v1';
+const CACHE_NAME = 'sppg-kalender-wrapper-v3';
 const SHELL_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
