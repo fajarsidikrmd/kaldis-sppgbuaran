@@ -3,7 +3,7 @@ const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  'https://fajarsidikrmd.github.io/kaldis-icon.png'
+  'https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
