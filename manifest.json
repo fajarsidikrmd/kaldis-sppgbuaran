@@ -1,20 +1,32 @@
 {
-  "name": "Kalender Distribusi SPPG Buaran",
-  "short_name": "SPPG Buaran",
-  "description": "Pencatatan kalender distribusi porsi penerima manfaat harian SPPG Buaran",
-  "lang": "id",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
-  "icons": [
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23000000'/%3E%3Crect x='72' y='72' width='368' height='368' fill='none' stroke='%23ffffff' stroke-width='16'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='154'%3ESB%3C/text%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+"name": "Kalender Distribusi SPPG Buaran",
+"short_name": "SPPG Buaran",
+"description": "Pencatatan kalender distribusi porsi penerima manfaat harian SPPG Buaran",
+"lang": "id",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "any",
+"background_color": "#ffffff",
+"theme_color": "#ffffff",
+"icons": [
+{
+"src": "https://fajarsidikrmd.github.io/kaldis-icon.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "https://fajarsidikrmd.github.io/kaldis-icon.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "https://fajarsidikrmd.github.io/kaldis-icon.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "maskable"
+}
+]
 }
