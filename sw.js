@@ -1,5 +1,10 @@
-const CACHE_NAME = 'sppg-kalender-wrapper-v3';
-const SHELL_ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'sppg-kalender-wrapper-v4';
+const SHELL_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  'https://fajarsidikrmd.github.io/kaldis-icon.png'
+];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
