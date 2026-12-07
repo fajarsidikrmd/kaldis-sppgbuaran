@@ -10,8 +10,15 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="https://fajarsidikrmd.github.io/kaldis-icon.png">
     <title>Kalender Distribusi SPPG Buaran</title>
     <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://fajarsidikrmd.github.io/kaldis-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://fajarsidikrmd.github.io/kaldis-icon.png">
+    <link rel="shortcut icon" type="image/png" href="https://fajarsidikrmd.github.io/kaldis-icon.png">
+    <link rel="apple-touch-icon" href="https://fajarsidikrmd.github.io/kaldis-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://fajarsidikrmd.github.io/kaldis-icon.png">
     <style>
         :root { --bg: #ffffff; --fg: #000000; --mid: rgba(0,0,0,.62); }
         @media (prefers-color-scheme: dark) {
@@ -45,17 +52,19 @@
             transition: opacity 0.22s ease;
         }
         .badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: var(--fg);
-            color: var(--bg);
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,.08);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 14px;
-            letter-spacing: -0.02em;
+        }
+        .badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .label {
             font-size: 13px;
@@ -80,13 +89,15 @@
 </head>
 <body>
     <div id="splashLoader">
-        <div class="badge">SB</div>
+        <div class="badge">
+            <img src="https://fajarsidikrmd.github.io/kaldis-icon.png" alt="Logo SPPG Buaran">
+        </div>
         <div class="label">Memuat Kalender SPPG Buaran…</div>
     </div>
 
     <div id="offlineBanner">Koneksi terputus • Memerlukan internet untuk memuat GAS</div>
 
-    <!-- GANTI URL DI BAWAH DENGAN URL WEB APP (/exec) GOOGLE APPS SCRIPT ANDA -->
+    <!-- URL WEB APP (/exec) GOOGLE APPS SCRIPT -->
     <iframe
         id="appFrame"
         src="https://script.google.com/macros/s/AKfycbz4Hhz3u-mNaQJu8bJKz1fjzHfaWwP2twz-YRev4wnbQeYcVz9gPytgbYLXjgSAIFIHVg/exec"
