@@ -1,6 +1,6 @@
 {
 "name": "Kalender Distribusi SPPG Buaran",
-"short_name": "SPPG Buaran",
+"short_name": "Kal-Dis",
 "description": "Pencatatan kalender distribusi porsi penerima manfaat harian SPPG Buaran",
 "lang": "id",
 "start_url": "./index.html",
