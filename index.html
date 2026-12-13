@@ -1,159 +1,139 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="h-full bg-[#000000]">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta name="application-name" content="Kal-Dis">
-    <meta name="apple-mobile-web-app-title" content="Kal-Dis">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
-    <title>Kalender Distribusi SPPG Buaran</title>
-    <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/png" sizes="32x32" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
-    <link rel="shortcut icon" type="image/png" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
-    <link rel="apple-touch-icon" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
-    <style>
-        :root { --bg: #ffffff; --fg: #000000; --mid: rgba(0,0,0,.62); }
-        @media (prefers-color-scheme: dark) {
-            :root { --bg: #000000; --fg: #ffffff; --mid: rgba(255,255,255,.66); }
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body {
-            width: 100%;
-            height: 100dvh;
-            overflow: hidden;
-            background-color: var(--bg);
-            color: var(--fg);
-            font-family: -apple-system, BlinkMacSystemFont, 'Figtree', 'Segoe UI', sans-serif;
-        }
-        #appFrame {
-            width: 100%;
-            height: 100dvh;
-            border: none;
-            display: block;
-        }
-        #splashLoader {
-            position: fixed;
-            inset: 0;
-            background: var(--bg);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            z-index: 20;
-            transition: opacity 0.22s ease;
-        }
-        .badge {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 4px 14px rgba(0,0,0,.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .badge img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .label {
-            font-size: 13px;
-            color: var(--mid);
-            font-weight: 500;
-        }
-        #offlineBanner {
-            display: none;
-            position: fixed;
-            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--fg);
-            color: var(--bg);
-            font-size: 13px;
-            padding: 8px 14px;
-            border-radius: 10px;
-            z-index: 30;
-            white-space: nowrap;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Kaldis - SPPG Buaran</title>
+  <meta name="description" content="Kalender Distribusi harian untuk pencatatan porsi kecil, porsi besar, buffer, dan status operasional instansi SPPG Buaran.">
+  <link rel="canonical" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/">
+
+  <!-- PWA & STANDALONE APPLE WEB APP CONFIGURATION (SERAGAM DENGAN PORTAL SPPG BUARAN) -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Kaldis">
+  <meta name="application-name" content="Kaldis">
+  <meta name="theme-color" content="#000000">
+  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="msapplication-TileImage" content="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
+  <link rel="shortcut icon" type="image/png" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
+  <link rel="apple-touch-icon" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    #appFrame {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(100% - env(safe-area-inset-top, 0px));
+      border: none;
+      margin: 0;
+      padding: 0;
+      display: block;
+      background-color: #F5F5F7;
+    }
+
+    #offlineBanner {
+      display: none;
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1D1D1F;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      z-index: 30;
+      white-space: nowrap;
+    }
+  </style>
 </head>
 <body>
-    <div id="splashLoader">
-        <div class="badge">
-            <img src="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png" alt="Logo SPPG Buaran">
-        </div>
-        <div class="label">Memuat Kalender SPPG Buaran…</div>
-    </div>
 
-    <div id="offlineBanner">Koneksi terputus • Memerlukan internet untuk memuat GAS</div>
+  <div id="offlineBanner">Koneksi terputus • Memerlukan internet untuk memuat GAS</div>
 
-    <!-- URL WEB APP (/exec) GOOGLE APPS SCRIPT -->
-    <iframe
-        id="appFrame"
-        src="https://script.google.com/macros/s/AKfycbz4Hhz3u-mNaQJu8bJKz1fjzHfaWwP2twz-YRev4wnbQeYcVz9gPytgbYLXjgSAIFIHVg/exec"
-        allow="clipboard-write; fullscreen"
-        onload="hideSplash()">
-    </iframe>
+  <!-- FULLSCREEN GAS WEB APP FRAME (SPLASHSCREEN & UI RENDERED DIRECTLY BY GAS) -->
+  <iframe
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbz4Hhz3u-mNaQJu8bJKz1fjzHfaWwP2twz-YRev4wnbQeYcVz9gPytgbYLXjgSAIFIHVg/exec"
+    title="Kaldis - SPPG Buaran"
+    allow="clipboard-write; fullscreen"
+    loading="eager">
+  </iframe>
 
-    <script>
-        function hideSplash() {
-            const splash = document.getElementById('splashLoader');
-            if (splash) {
-                splash.style.opacity = '0';
-                setTimeout(() => splash.remove(), 240);
-            }
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz4Hhz3u-mNaQJu8bJKz1fjzHfaWwP2twz-YRev4wnbQeYcVz9gPytgbYLXjgSAIFIHVg/exec";
+
+    (function initKaldisPwaWrapper() {
+      var frame = document.getElementById("appFrame");
+      if (frame && window.location.hash) {
+        frame.src = GAS_WEB_APP_URL + window.location.hash;
+      }
+
+      // Relai unduhan file Excel (.xlsx) dari GAS iframe agar berjalan mulus di Android PWA
+      window.addEventListener("message", function(event) {
+        var msg = event.data;
+        if (!msg || msg.type !== "SPPG_DOWNLOAD_XLSX") return;
+
+        try {
+          var byteChars = atob(msg.base64);
+          var byteNumbers = new Array(byteChars.length);
+          for (var i = 0; i < byteChars.length; i++) {
+            byteNumbers[i] = byteChars.charCodeAt(i);
+          }
+          var blob = new Blob([new Uint8Array(byteNumbers)], {
+            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = msg.fileName || "Rekap_PM_SPPG_Buaran.xlsx";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function() { URL.revokeObjectURL(url); }, 5000);
+        } catch (err) {
+          console.error("Gagal memproses relai Excel:", err);
         }
-        setTimeout(hideSplash, 4500);
+      });
 
-        // Relai unduhan file Excel (.xlsx) dari GAS iframe agar berjalan mulus di Android PWA
-        window.addEventListener('message', (event) => {
-            const msg = event.data;
-            if (!msg || msg.type !== 'SPPG_DOWNLOAD_XLSX') return;
+      window.addEventListener("offline", function() {
+        document.getElementById("offlineBanner").style.display = "block";
+      });
+      window.addEventListener("online", function() {
+        document.getElementById("offlineBanner").style.display = "none";
+      });
 
-            try {
-                const byteChars = atob(msg.base64);
-                const byteNumbers = new Array(byteChars.length);
-                for (let i = 0; i < byteChars.length; i++) {
-                    byteNumbers[i] = byteChars.charCodeAt(i);
-                }
-                const blob = new Blob([new Uint8Array(byteNumbers)], {
-                    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-                });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = msg.fileName || 'Kalender_Distribusi_SPPG_Buaran.xlsx';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 5000);
-            } catch (err) {
-                console.error('Gagal memproses relai Excel:', err);
-            }
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function() {
+          navigator.serviceWorker.register("./sw.js", { scope: "/kaldis-sppgbuaran/" }).catch(function() {});
         });
-
-        window.addEventListener('offline', () => {
-            document.getElementById('offlineBanner').style.display = 'block';
-        });
-        window.addEventListener('online', () => {
-            document.getElementById('offlineBanner').style.display = 'none';
-        });
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
-        }
-    </script>
+      }
+    })();
+  </script>
 </body>
 </html>
