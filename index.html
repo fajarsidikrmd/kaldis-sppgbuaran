@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#000000">
     <meta name="application-name" content="Kal-Dis">
     <meta name="apple-mobile-web-app-title" content="Kal-Dis">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="msapplication-TileColor" content="#000000">
     <meta name="msapplication-TileImage" content="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
     <title>Kalender Distribusi SPPG Buaran</title>
     <link rel="manifest" href="./manifest.json">
@@ -20,79 +19,109 @@
     <link rel="apple-touch-icon" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png">
     <style>
-        :root { --bg: #ffffff; --fg: #000000; --mid: rgba(0,0,0,.62); }
-        @media (prefers-color-scheme: dark) {
-            :root { --bg: #000000; --fg: #ffffff; --mid: rgba(255,255,255,.66); }
+        :root {
+            --canvas: #F5F5F7;
+            --ink: #1D1D1F;
+            --muted: #86868B;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body {
             width: 100%;
             height: 100dvh;
             overflow: hidden;
-            background-color: var(--bg);
-            color: var(--fg);
-            font-family: -apple-system, BlinkMacSystemFont, 'Figtree', 'Segoe UI', sans-serif;
+            background-color: var(--canvas);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+            letter-spacing: -0.011em;
+            -webkit-font-smoothing: antialiased;
         }
         #appFrame {
             width: 100%;
             height: 100dvh;
             border: none;
             display: block;
+            background-color: var(--canvas);
         }
+
+        /* Splash: identik dengan splash Portal (logo, bilah geser, caption mono) */
         #splashLoader {
             position: fixed;
             inset: 0;
-            background: var(--bg);
+            width: 100%;
+            height: 100%;
+            background-color: var(--canvas);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            padding: 24px;
+            text-align: center;
+            user-select: none;
+            -webkit-user-select: none;
             z-index: 20;
-            transition: opacity 0.22s ease;
+            transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .badge {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
+        .app-logo {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+        }
+        .app-track {
+            margin-top: 22px;
+            width: 140px;
+            height: 3px;
+            border-radius: 9999px;
+            background-color: rgba(0, 0, 0, 0.08);
             overflow: hidden;
-            box-shadow: 0 4px 14px rgba(0,0,0,.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
-        .badge img {
-            width: 100%;
+        .app-fill {
+            width: 42%;
             height: 100%;
-            object-fit: cover;
+            border-radius: 9999px;
+            background-color: var(--ink);
+            animation: splashSlide 1.35s ease-in-out infinite alternate;
         }
-        .label {
-            font-size: 13px;
-            color: var(--mid);
+        @keyframes splashSlide {
+            0% { transform: translateX(-25%); width: 35%; }
+            100% { transform: translateX(145%); width: 52%; }
+        }
+        .app-caption {
+            margin-top: 12px;
+            font-family: "SF Mono", ui-monospace, SFMono-Regular, "JetBrains Mono", monospace;
+            font-size: 11px;
             font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: 0.01em;
+            color: var(--muted);
         }
+        @media (prefers-reduced-motion: reduce) {
+            .app-fill { animation-duration: 0.01ms; animation-iteration-count: 1; }
+        }
+
         #offlineBanner {
             display: none;
             position: fixed;
             bottom: calc(16px + env(safe-area-inset-bottom, 0px));
             left: 50%;
             transform: translateX(-50%);
-            background: var(--fg);
-            color: var(--bg);
+            background: var(--ink);
+            color: var(--canvas);
             font-size: 13px;
-            padding: 8px 14px;
-            border-radius: 10px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 999px;
             z-index: 30;
             white-space: nowrap;
         }
     </style>
 </head>
 <body>
-    <div id="splashLoader">
-        <div class="badge">
-            <img src="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png" alt="Logo SPPG Buaran">
-        </div>
-        <div class="label">Memuat Kalender SPPG Buaran…</div>
+    <div id="splashLoader" role="status" aria-live="polite" aria-label="Memuat Kalender SPPG Buaran">
+        <img class="app-logo" src="https://fajarsidikrmd.github.io/kaldis-sppgbuaran/kaldis-icon.png" alt="Logo SPPG Buaran">
+        <div class="app-track"><div class="app-fill"></div></div>
+        <div class="app-caption">Memuat Kalender SPPG Buaran…</div>
     </div>
 
     <div id="offlineBanner">Koneksi terputus • Memerlukan internet untuk memuat GAS</div>
@@ -110,7 +139,7 @@
             const splash = document.getElementById('splashLoader');
             if (splash) {
                 splash.style.opacity = '0';
-                setTimeout(() => splash.remove(), 240);
+                setTimeout(() => splash.remove(), 420);
             }
         }
         setTimeout(hideSplash, 4500);
@@ -119,6 +148,8 @@
         window.addEventListener('message', (event) => {
             const msg = event.data;
             if (!msg || msg.type !== 'SPPG_DOWNLOAD_XLSX') return;
+            // Beri tahu halaman GAS bahwa berkas sudah diterima (mencegah unduh ganda)
+            if (event.source) event.source.postMessage({ type: 'SPPG_DOWNLOAD_XLSX_ACK' }, '*');
 
             try {
                 const byteChars = atob(msg.base64);
